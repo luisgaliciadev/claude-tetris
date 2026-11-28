@@ -71,7 +71,18 @@ jobs:
                - Si el issue no tiene información suficiente, usa "question".
             5. Escribe el diagnóstico, en español y en Markdown, en el archivo ${{ env.DIAGNOSIS_FILE }}
                (créalo con la herramienta Write). No publiques comentarios tú mismo; un paso posterior
-               se encarga de ello. Usa exactamente esta estructura:
+               se encarga de ello.
+
+               FORMATO: el contenido se publicará tal cual como comentario de GitHub, así que debe ser
+               Markdown válido compatible con GitHub (GitHub Flavored Markdown) para que se renderice bien:
+                 - Usa encabezados (`##`, `###`), listas con `-`, **negritas** y `código en línea`.
+                 - Pon los fragmentos de código en bloques con triple backtick e indica el lenguaje
+                   (p. ej. ```js).
+                 - Deja una línea en blanco antes y después de encabezados, listas y bloques de código.
+                 - Para listas de tareas usa `- [ ]`, y para tablas la sintaxis `| col | col |`.
+                 - No uses HTML innecesario ni envuelvas todo el diagnóstico en un bloque de código.
+
+               Usa exactamente esta estructura:
 
                ## 🤖 Diagnóstico automático
                **Tipo:** bug | mejora | documentación | pregunta | otro
