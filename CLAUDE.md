@@ -30,6 +30,8 @@ Key conventions in `game.js`:
 - **Scoring/level**: `LINE_SCORES[cleared] * level`; soft drop +1/row, hard drop +2/row. Level = `floor(lines/10) + 1`; `dropInterval = max(100, 1000 - (level-1)*90)`. The level/speed update lives inside `clearLines`.
 - **HUD** is updated manually via `updateHUD()`; call it after any state change that affects score/lines/level.
 - The same `#overlay` element is reused for both PAUSA and GAME OVER; `init()` (bound to the restart button) fully resets state.
+- **Start screen**: at load `showStartScreen()` shows the overlay (title, records, "Jugar") with `gameOver = true` so nothing runs; `init()` only starts on click.
+- **Records** (`#records-panel` inside the overlay): top 5 in `localStorage['tetrisRecords']` (`{ name, score, lines, combo, date }`), historical bests in `localStorage['tetrisBests']` (`{ combo, lines }`). All access goes through `loadRecords`/`saveRecords`/`loadBests`/`saveBests` (try/catch + validation). Names are rendered with `textContent`. `combo` counts consecutive locks that clear ≥1 line (updated in `lockPiece`, which uses the return value of `clearLines`); `maxCombo` is per game. The global keydown handler ignores events from `<input>` elements.
 
 ## Canvas sizing
 
