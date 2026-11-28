@@ -55,6 +55,28 @@
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
+
+        <!-- Tabla de records (pantalla de inicio y game over) -->
+        <div id="records-panel" class="records-panel hidden">
+          <form id="record-form" class="record-form hidden" autocomplete="off">
+            <label for="record-name">¡Puntuación de récord! Tu nombre:</label>
+            <div class="record-form-row">
+              <input id="record-name" type="text" maxlength="12" placeholder="Anónimo" />
+              <button id="record-save-btn" type="submit">Guardar</button>
+            </div>
+          </form>
+          <p id="record-msg" class="record-msg"></p>
+          <span class="label">RÉCORDS</span>
+          <table class="records-table">
+            <thead>
+              <tr><th>#</th><th>Nombre</th><th>Puntos</th><th>Líneas</th><th>Combo</th><th>Fecha</th></tr>
+            </thead>
+            <tbody id="records-body"></tbody>
+          </table>
+          <p id="records-bests" class="records-bests"></p>
+          <button id="records-reset-btn" type="button" class="records-reset-btn">Borrar récords</button>
+        </div>
+
         <button id="restart-btn">Reiniciar</button>
       </div>
     </div>
