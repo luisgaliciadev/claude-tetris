@@ -35,7 +35,6 @@ Key conventions in `game.js`:
 
 `COLS × BLOCK` and `ROWS × BLOCK` must match the `width`/`height` of `<canvas id="board">` in `index.html` (currently 300×600). The next-piece preview assumes a 4×4 grid of 30px cells on the 120×120 `#next-canvas`.
 
-## Known issues in current code
+## Pause menu
 
-- `togglePause()` does not hide the overlay when resuming.
-- `endGame()` cancels `animId`, but when it is triggered from inside `loop` (via `lockPiece` → `spawn`), `loop` then schedules a new frame, so the loop keeps running after game over.
+`P`/`Escape` (ignoring `e.repeat`) call `togglePause()`, which shows `#pause-menu` inside the shared `#overlay` (hiding `#restart-btn`, which is only for GAME OVER). Game keys are ignored while `paused`; resuming resets `dropAccum`/`lastTime` and blurs menu controls. `startLevel` (1–15, persisted in `localStorage`) is copied into `gameStartLevel` by `init()`; `clearLines` uses `level = max(gameStartLevel, floor(lines/10)+1)` and `intervalForLevel(level)`. `loop` returns without rescheduling once `gameOver` is set.
