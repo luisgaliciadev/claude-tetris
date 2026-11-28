@@ -84,7 +84,9 @@ Después abre `http://localhost:8000` en el navegador.
 | `↑` o `X` | Rotar la pieza en sentido horario |
 | `↓`       | Soft drop (bajar más rápido)      |
 | `Espacio` | Hard drop (caída instantánea)     |
-| `P`       | Pausar / reanudar                 |
+| `P` / `Esc` | Abrir / cerrar el menú de pausa |
+
+El **menú de pausa** ofrece: *Reanudar*, *Reiniciar* (nueva partida sin recargar), *Ver controles* (lista de teclas desplegable) y un selector de *Nivel inicial* (1–15) que se aplica a la siguiente partida y se recuerda en `localStorage`. Mientras el menú está abierto las teclas del juego se ignoran.
 
 ---
 
@@ -98,7 +100,7 @@ Define la estructura visual:
 
 - Un `<canvas id="board">` de **300 × 600** píxeles donde se renderiza el tablero.
 - Un panel lateral con `SCORE`, `LINES`, `LEVEL`, vista de la siguiente pieza y la lista de controles.
-- Un overlay para los estados **PAUSA** y **GAME OVER**.
+- Un overlay para los estados **PAUSA** (con menú de opciones) y **GAME OVER**.
 
 ### 2. `style.css`
 
