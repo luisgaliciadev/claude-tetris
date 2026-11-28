@@ -43,6 +43,7 @@ Es una versión jugable del Tetris clásico con todas las mecánicas que esperar
 - **Niveles** que aumentan cada 10 líneas y aceleran la caída.
 - **Pausa** y **Game Over** con opción de reinicio.
 - **Tabla de récords local** (top 5 en `localStorage`) con nombre del jugador, mejor combo y líneas máximas históricas, visible en la pantalla de inicio y en el Game Over.
+- **Skins** seleccionables desde el panel (_Retro_, _Neon_ con brillo, _Pastel_ con bordes redondeados y _Pixel art_ con textura); la elección se guarda en `localStorage`.
 
 ---
 
@@ -85,7 +86,9 @@ Después abre `http://localhost:8000` en el navegador.
 | `↑` o `X` | Rotar la pieza en sentido horario |
 | `↓`       | Soft drop (bajar más rápido)      |
 | `Espacio` | Hard drop (caída instantánea)     |
-| `P`       | Pausar / reanudar                 |
+| `P` / `Esc` | Abrir / cerrar el menú de pausa |
+
+El **menú de pausa** ofrece: *Reanudar*, *Reiniciar* (nueva partida sin recargar), *Ver controles* (lista de teclas desplegable) y un selector de *Nivel inicial* (1–15) que se aplica a la siguiente partida y se recuerda en `localStorage`. Mientras el menú está abierto las teclas del juego se ignoran.
 
 ---
 
@@ -99,7 +102,7 @@ Define la estructura visual:
 
 - Un `<canvas id="board">` de **300 × 600** píxeles donde se renderiza el tablero.
 - Un panel lateral con `SCORE`, `LINES`, `LEVEL`, vista de la siguiente pieza y la lista de controles.
-- Un overlay para los estados **PAUSA** y **GAME OVER**.
+- Un overlay para los estados **PAUSA** (con menú de opciones) y **GAME OVER**.
 
 ### 2. `style.css`
 
@@ -174,7 +177,8 @@ Algunos parámetros fáciles de tunear en `game.js`:
 | `COLS`         | Columnas del tablero                     | `10`                  |
 | `ROWS`         | Filas del tablero                        | `20`                  |
 | `BLOCK`        | Tamaño en píxeles de cada celda          | `30`                  |
-| `COLORS`       | Paleta de colores por tipo de pieza      | 7 colores             |
+| `COLORS`       | Paleta de colores por tipo de pieza (skin Retro) | 7 colores     |
+| `SKINS`        | Skins: paleta, fondo y función de dibujo | `retro`               |
 | `LINE_SCORES`  | Puntos por 1, 2, 3 o 4 líneas eliminadas | `[0,100,300,500,800]` |
 | `dropInterval` | Velocidad inicial de caída en ms         | `1000`                |
 

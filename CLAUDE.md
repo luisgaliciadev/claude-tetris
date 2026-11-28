@@ -22,7 +22,8 @@ Three files: `index.html` (DOM + two canvases + overlay), `style.css` (dark them
 
 Key conventions in `game.js`:
 
-- **Cell values double as piece type and color index.** `PIECES[type]` matrices store the type number (1–7) in filled cells, and `COLORS[n]` maps that number to a color. The board matrix (`ROWS × COLS`) stores the same values; `0` means empty. Adding or reordering pieces requires keeping `PIECES` and `COLORS` aligned by index.
+- **Cell values double as piece type and color index.** `PIECES[type]` matrices store the type number (1–7) in filled cells, and `COLORS[n]` maps that number to a color. The board matrix (`ROWS × COLS`) stores the same values; `0` means empty. Adding or reordering pieces requires keeping `PIECES` and every skin's `colors` array aligned by index (`COLORS` is the Retro palette, reused as `SKINS.retro.colors`).
+- **Skins** (`SKINS` = retro / neon / pastel / pixel) control canvas rendering only; the light/dark theme controls page chrome. `drawBlock(context, x, y, colorIndex, size, alpha)` keeps its cell-based signature and delegates to `skin.drawBlock(ctx, px, py, size, color, alpha)` inside `save()/restore()`, then resets `shadowBlur`/`shadowColor`/`globalAlpha`. A skin's `bg`/`grid`/`ghostAlpha` set to `null` fall back to the theme (`themeColors` / CSS `--board-bg`). `applySkin(id)` persists to `localStorage` key `skin` and repaints even when paused/game over. Retro must stay pixel-identical to the original look.
 - **Pieces are square matrices** rotated with `rotateCW` (transpose + reverse). `tryRotate` applies simple horizontal wall kicks `[0, -1, 1, -2, 2]` — not SRS.
 - **`collide(shape, x, y)`** is the single collision check used for movement, rotation, gravity, ghost piece (`ghostY`) and game-over detection (in `spawn`). Rows with `y < 0` are allowed (no top boundary check).
 - **Game loop**: `loop` runs on `requestAnimationFrame`, accumulates `dropAccum` and drops one row when it exceeds `dropInterval`. Locking always goes through `lockPiece()` → `merge()` → `clearLines()` → `spawn()`.
@@ -36,6 +37,6 @@ Key conventions in `game.js`:
 
 `COLS × BLOCK` and `ROWS × BLOCK` must match the `width`/`height` of `<canvas id="board">` in `index.html` (currently 300×600). The next-piece preview assumes a 4×4 grid of 30px cells on the 120×120 `#next-canvas`.
 
-## Known issues in current code
+## Pause menu
 
-- `togglePause()` does not hide the overlay when resuming.
+`P`/`Escape` (ignoring `e.repeat`) call `togglePause()`, which shows `#pause-menu` inside the shared `#overlay` (hiding `#restart-btn`, which is only for GAME OVER). Game keys are ignored while `paused`; resuming resets `dropAccum`/`lastTime` and blurs menu controls. `startLevel` (1–15, persisted in `localStorage`) is copied into `gameStartLevel` by `init()`; `clearLines` uses `level = max(gameStartLevel, floor(lines/10)+1)` and `intervalForLevel(level)`. `loop` returns without rescheduling once `gameOver` is set.
